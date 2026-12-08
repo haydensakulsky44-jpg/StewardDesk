@@ -2,13 +2,13 @@
 session_start();
 require_once 'config_ligue.php';
 
-\$prochaine_course = [
+$prochaine_course = [
     "grand_prix" => "Grand Prix de Spa-Francorchamps",
     "circuit" => "Circuit de Spa-Francorchamps, Belgique",
     "date" => "Dimanche 20 Décembre 2026",
     "heure" => "20:30 (CET)",
     "jeu" => JEU_PRINCIPAL
-];
+]
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -63,8 +63,8 @@ require_once 'config_ligue.php';
 
     <section class="hero">
         <div class="next-race-badge">Prochaine Manche</div>
-        <h1><?= \$prochaine_course["grand_prix"] ?></h1>
-        <p class="race-details"><?= \$prochaine_course["circuit"] ?> &bull; <?= $prochaine_course["date"] ?> à <?= $prochaine_course["heure"] ?></p>
+        <h1><?= $prochaine_course["grand_prix"] ?></h1>
+        <p class="race-details"><?= $prochaine_course["circuit"] ?> &bull; <?= $prochaine_course["date"] ?> à <?= $prochaine_course["heure"] ?></p>
         
         <div class="countdown-box">
             <div class="time-block"><span id="days">--</span><label>Jours</label></div>
@@ -111,4 +111,9 @@ require_once 'config_ligue.php';
 
             document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
             document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000
+            document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
